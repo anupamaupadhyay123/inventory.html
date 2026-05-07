@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management</title>
+<style>
+body{font-family:Arial;background:#f4f7fc;margin:0;padding:20px;}
+.container{max-width:800px;margin:auto;background:white;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+h1{text-align:center;color:#333}
+input,button{padding:10px;margin:5px}
+button{background:#007bff;color:white;border:none;border-radius:5px;cursor:pointer}
+table{width:100%;margin-top:20px;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#007bff;color:white}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Inventory Management System</h1>
+<input type="text" id="productName" placeholder="Product Name">
+<input type="number" id="productQty" placeholder="Quantity">
+<input type="number" id="productPrice" placeholder="Price">
+<button onclick="addProduct()">Add Product</button>
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="productList"></tbody>
+</table>
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('products')) || [];
+
+function renderProducts(){
+ let list=document.getElementById('productList');
+ list.innerHTML='';
+ products.forEach((p,index)=>{
+ list.innerHTML += `
+ <tr>
+ <td>${p.name}</td>
+ <td>${p.qty}</td>
+ <td>₹${p.price}</td>
+ <td><button onclick="deleteProduct(${index})">Delete</button></td>
+ </tr>`;
+ });
+ localStorage.setItem('products',JSON.stringify(products));
+}
+
+function addProduct(){
+ let name=document.getElementById('productName').value;
+ let qty=document.getElementById('productQty').value;
+ let price=document.getElementById('productPrice').value;
+
+ if(name && qty && price){
+   products.push({name,qty,price});
+   renderProducts();
+   document.getElementById('productName').value='';
+   document.getElementById('productQty').value='';
+   document.getElementById('productPrice').value='';
+ } else {
+   alert('Please fill all fields');
+ }
+}
+
+function deleteProduct(index){
+ products.splice(index,1);
+ renderProducts();
+}
+
+renderProducts();
+</script>
+</body>
+</html>
